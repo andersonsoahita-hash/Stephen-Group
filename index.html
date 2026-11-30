@@ -960,6 +960,33 @@ html[lang="ar"] :is(.kt-l,.gk-l,.kpi .l,.tile .l){letter-spacing:0;text-transfor
 .uhero.hasimg{min-height:300px;background:linear-gradient(0deg,rgba(7,16,46,.9) 0,rgba(7,16,46,.45) 38%,rgba(7,16,46,0) 66%),var(--img) center/cover no-repeat,#0A1240}
 .uhero.hasimg :is(.geye,p,.uname){text-shadow:0 1px 10px rgba(0,0,0,.65)}
 @media (max-width:640px){.gbanner{min-height:200px}.coc-i{height:128px}.uhero.hasimg{min-height:230px}}
+
+/* ===== SG-CALM : fluidité + verre liquide sobre ===== */
+.bg i{display:none!important}.bg::after{display:none!important}
+.bg{background:radial-gradient(900px 520px at 100% -6%,rgba(201,162,75,.075),transparent 62%),linear-gradient(170deg,#050A1B,#09112B 60%,#060B1D)!important}
+:root[data-theme="light"] .bg{background:radial-gradient(900px 520px at 100% -6%,rgba(201,162,75,.10),transparent 62%),linear-gradient(170deg,#F3F5FA,#E8ECF5)!important}
+/* aucun flou arrière-plan : coût GPU énorme, inutile sur un fond calme */
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* verre liquide : dégradé translucide, bord lumineux, reflet fixe */
+.card,.pcard,.tile,.gk,.gph,.door,.coc,.wcard,.pj-k,.gcard,.gdet{background:linear-gradient(158deg,rgba(255,255,255,.115),rgba(255,255,255,.035) 46%,rgba(255,255,255,.07))!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 28px rgba(255,255,255,.025),0 16px 34px -20px rgba(0,0,0,.7)!important}
+:root[data-theme="light"] :is(.card,.pcard,.tile,.gk,.gph,.door,.coc,.wcard,.pj-k,.gcard,.gdet){background:linear-gradient(158deg,rgba(255,255,255,.92),rgba(255,255,255,.6) 50%,rgba(255,255,255,.78))!important;border-color:rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff,0 14px 30px -18px rgba(30,40,90,.28)!important}
+:is(.card,.pcard,.tile,.gk,.gph,.door,.coc,.wcard,.pj-k,.gcard,.gdet)::after{opacity:1!important;transition:none!important;background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 36%)!important}
+:root[data-theme="light"] :is(.card,.pcard,.tile,.gk,.gph,.door,.coc,.wcard,.pj-k,.gcard,.gdet)::after{background:linear-gradient(118deg,rgba(255,255,255,.7),transparent 40%)!important}
+.main{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028) 50%,rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 40px rgba(255,255,255,.02),0 40px 90px -34px rgba(0,0,0,.8)!important}
+:root[data-theme="light"] .main{background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.5))!important;border-color:#fff!important;box-shadow:inset 0 1px 0 #fff,0 40px 80px -36px rgba(30,40,90,.35)!important}
+.bb-nav{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important}
+/* mouvement léger : transform + opacity seulement, pas d'inclinaison */
+.pcard,.door,.gk,.gph,.coc,.wcard,.tile{transform:none!important;transition:transform .22s ease,border-color .22s ease!important}
+:is(.pcard,.door,.gk,.gph,.coc,.wcard,.tile):hover{transform:translateY(-3px)!important}
+#view.anim :is(.pcard,.door,.gk,.gph,.coc,.wcard,.tile,.pj-k,.gprog){animation-duration:.38s!important;animation-delay:calc(min(var(--i,0),5)*40ms)!important}
+.cogrid .coc,.gsec,.gcard{content-visibility:auto;contain-intrinsic-size:auto 330px}
+/* photos : <img> décodées hors thread principal */
+.coc-i{overflow:hidden;background:#0A1240}.coc-i img{display:block;width:100%;height:100%;object-fit:cover;will-change:auto}
+.gbanner,.uhero.hasimg{background:#0A1240!important;isolation:isolate}
+.gbanner-i,.uhero-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.navind{background:linear-gradient(135deg,#E9D49A,#B8964C)!important;box-shadow:0 6px 18px -6px rgba(201,162,75,.6)!important}.navind~*,.bb-nav button[aria-current="page"]{color:#07102E}
+.gbanner::before,.uhero.hasimg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(7,16,46,.9) 0,rgba(7,16,46,.45) 34%,rgba(7,16,46,0) 64%)}
+.uhero.hasimg>*{position:relative}
 </style>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="app" id="app">
@@ -6417,6 +6444,8 @@ function gHQpay(G,open){let s=0,c=0;(G.hqRoster||[]).forEach(r=>{if(r.acc&&!G.sh
 const M=1e6;
 const GIMG={D1:'img/d1.webp',D2:'img/d2.webp',D3:'img/d3.webp',D4:'img/d4.webp',D5:'img/d5.webp',D6:'img/d6.webp',D7:'img/d7.webp',D8:'img/d8.webp',D9:'img/d9.webp',D10:'img/d10.webp',HQ:'img/siege.webp',PLAN:'img/plan.webp'};
 const gimg=d=>GIMG[d]||'';
+const gthumb=d=>GIMG[d]?GIMG[d].replace('img/','img/t-'):'';
+const gban=d=>GIMG[d]?GIMG[d].replace('img/','img/b-'):'';
 const GDIV={D1:['Immobilier','Real estate','#4F7CAC'],D2:['Services B2B','B2B services','#4E9A94'],D3:['Retail maison','Home retail','#C79A4B'],D4:['Mode','Fashion','#B7637F'],D5:['Art oratoire','Public speaking','#7C86A8'],D6:['Beauté','Beauty','#C98BA3'],D7:['Photographie','Photography','#7A8594'],D8:['Fitness et healthy','Fitness and healthy','#5E9A6E'],D9:['Mobilité','Mobility','#C0714A'],D10:['École','School','#BFA05A'],D0:['Technologie','Technology','#5BA0C4']};
 const GPH=[['Phase 1 · Lancement du cœur','Phase 1 · Launch the core'],['Phase 2 · Revenus récurrents','Phase 2 · Recurring income'],['Phase 3 · Lifestyle','Phase 3 · Lifestyle'],['Phase 4 · Hôtels et mobilité','Phase 4 · Hotels and mobility'],['Phase 5 · École','Phase 5 · School']];
 /* u: k,div,ph(0..4),name[fr,en],invest,launch(months before opening),ramp(months to maturity),rev(monthly at maturity),margin(%),fixed(monthly),minM,after:{u,cum,open},link:{u,pct},par(parallel) */
@@ -6923,13 +6952,14 @@ function gMap(G,o){
 }
 
 /* --- companies grid --- */
-const GCROP=['center / cover','12% 35% / 200%','88% 55% / 200%','50% 95% / 190%','25% 80% / 230%','75% 15% / 230%'];
+const GCROP=[['50% 50%',1],['15% 40%',1.7],['85% 55%',1.7],['50% 95%',1.5],['25% 80%',2],['75% 15%',2]];
+function gCoImg(u,dc){const c=GCROP[(dc[u.div]=(dc[u.div]===undefined?0:dc[u.div]+1))%GCROP.length];return'<span class="coc-i"><img src="'+gthumb(u.div)+'" width="520" height="290" loading="lazy" decoding="async" alt="'+esc(gdn(u.div))+'" style="object-position:'+c[0]+';transform:scale('+c[1]+');transform-origin:'+c[0]+'"></span>'}
 function gCompanies(G,o){
  let h='';const dc={};
  for(let p=0;p<GPH.length;p++){
   const us=G.units.map((u,i)=>({u:u,s:o.st[i]})).filter(x=>x.u.ph===p);if(!us.length)continue;
   h+='<h3 class="gsub">'+esc(gph(p))+'</h3><div class="cogrid">'+us.map(x=>{const u=x.u,s=x.s,w=gstory(u,'why');
-   return'<button class="coc'+(gimg(u.div)?' hasimg':'')+'" style="--c:'+gdc(u.div)+'" data-act="grpsel" data-k="'+esc(u.k)+'">'+(gimg(u.div)?'<span class="coc-i" style="background:url('+gimg(u.div)+') '+GCROP[(dc[u.div]=(dc[u.div]===undefined?0:dc[u.div]+1))%GCROP.length]+' no-repeat" role="img" aria-label="'+esc(gdn(u.div))+'"></span>':'')+'<span class="coc-d">'+esc(gdn(u.div))+'</span><b>'+esc(gShort(u))+'</b><span class="coc-w">'+esc(w.length>118?w.slice(0,115)+'…':w)+'</span><span class="pbar"><i style="width:'+gProg(u).pct+'%"></i></span><span class="coc-s">'+esc(s.start!==null?gt('co_state',{m:s.start}):gt('co_state_no'))+' · '+esc(gM(u.invest))+'</span></button>'}).join('')+'</div>'}
+   return'<button class="coc'+(gimg(u.div)?' hasimg':'')+'" style="--c:'+gdc(u.div)+'" data-act="grpsel" data-k="'+esc(u.k)+'">'+(gimg(u.div)?gCoImg(u,dc):'')+'<span class="coc-d">'+esc(gdn(u.div))+'</span><b>'+esc(gShort(u))+'</b><span class="coc-w">'+esc(w.length>118?w.slice(0,115)+'…':w)+'</span><span class="pbar"><i style="width:'+gProg(u).pct+'%"></i></span><span class="coc-s">'+esc(s.start!==null?gt('co_state',{m:s.start}):gt('co_state_no'))+' · '+esc(gM(u.invest))+'</span></button>'}).join('')+'</div>'}
  return h+'<div class="row" style="margin-top:14px"><button class="btn" data-act="grpadd">'+I('plus')+esc(gt('u_add'))+'</button></div>';
 }
 
@@ -6947,7 +6977,7 @@ function gUnitPage(G,o,u){
  const p='u:'+u.k+':',opts='<option value="">'+esc(gt('d_none'))+'</option>'+U.filter(x=>x.k!==u.k).map(x=>'<option value="'+esc(x.k)+'"'+(a&&a.u===x.k?' selected':'')+'>'+esc(gun(x))+'</option>').join('');
  return'<div class="stack gstack gunit" style="--c:'+c+'">'+
  '<div class="row between"><button class="btn sm" data-act="grpclose">'+I('left')+esc(gt('u_back'))+'</button><div class="row">'+nav(U[i-1],'u_prev','l')+nav(U[i+1],'u_next','r')+'</div></div>'+
- '<header class="uhero'+(gimg(u.div)?' hasimg':'')+'"'+(gimg(u.div)?' style="--img:url('+gimg(u.div)+')"':'')+'><span class="geye">'+esc(gdn(u.div))+' · '+esc(gph(u.ph))+'</span><input class="uname" data-grp="'+p+'name" data-kind="t" value="'+esc(gun(u))+'" aria-label="'+esc(gt('d_name'))+'"><p>'+esc(s.start!==null?gt('co_state',{m:s.start})+' ('+(gfr()?'an ':'yr ')+Math.ceil(s.start/12)+')':gt('co_state_no'))+'</p></header>'+
+ '<header class="uhero'+(gimg(u.div)?' hasimg':'')+'">'+(gimg(u.div)?'<img class="uhero-i" src="'+gban(u.div)+'" width="1000" height="559" decoding="async" fetchpriority="high" alt="">':'')+'<span class="geye">'+esc(gdn(u.div))+' · '+esc(gph(u.ph))+'</span><input class="uname" data-grp="'+p+'name" data-kind="t" value="'+esc(gun(u))+'" aria-label="'+esc(gt('d_name'))+'"><p>'+esc(s.start!==null?gt('co_state',{m:s.start})+' ('+(gfr()?'an ':'yr ')+Math.ceil(s.start/12)+')':gt('co_state_no'))+'</p></header>'+
  '<section class="uwhy"><span class="geye">WHY</span><textarea class="gta big" rows="'+Math.max(2,Math.ceil(gstory(u,'why').length/75))+'" data-grp="'+p+'story.why" data-kind="t" aria-label="'+esc(gt('w_why'))+'">'+esc(gstory(u,'why'))+'</textarea></section>'+
  '<div class="ugrid">'+ta('goal','w_goal')+ta('what','w_what')+ta('role','w_role')+'</div>'+
  '<section class="wcard"><h3>'+esc(gt('i_by'))+'</h3>'+by+'<h3 class="gsub">'+esc(gt('i_to'))+'</h3>'+to+'</section>'+
@@ -6970,7 +7000,7 @@ function progSection(u){
 const GTABIMG={map:'HQ',co:'D2',org:'D5',cal:'D1',fin:'D10',funds:'D3'};
 function gBanner(tab,label){
  const k=GTABIMG[tab]||'HQ',sub={map:'Madagascar · 10 divisions',co:gfr()?'Toutes les sociétés du groupe':'All companies of the group',org:gfr()?'Les équipes et la direction':'Teams and leadership',cal:gfr()?'Le calendrier de lancement':'The launch timeline',fin:gfr()?'Chiffres, salaire et dividendes':'Figures, salary and dividends',funds:gfr()?'Qui finance quoi, et quand':'Who funds what, and when'}[tab]||'';
- return'<div class="gbanner" style="--img:url('+GIMG[k]+')" role="img" aria-label="'+esc(label)+'"><div class="gbanner-t"><span class="geye">Stephen Group</span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></div></div>';
+ return'<div class="gbanner"><img class="gbanner-i" src="'+gban(k)+'" width="1000" height="559" decoding="async" fetchpriority="high" alt="'+esc(label)+'"><div class="gbanner-t"><span class="geye">Stephen Group</span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></div></div>';
 }
 function gPlanCard(){
  return'<section class="gsec"><div class="gsec-h"><h2>'+(gfr()?'Plan stratégique : le visuel':'Strategic plan: the visual')+'</h2><p class="muted">'+(gfr()?'Les 10 divisions et la feuille de route, version de référence.':'The 10 divisions and the roadmap, reference version.')+'</p></div><a class="card gcard gplan" href="'+GIMG.PLAN+'" target="_blank" rel="noopener"><img src="'+GIMG.PLAN+'" loading="lazy" alt="'+(gfr()?'Plan stratégique Stephen Group, 10 divisions':'Stephen Group strategic plan, 10 divisions')+'"></a></section>';
@@ -7608,7 +7638,7 @@ function gSplash(){
  /* spotlight + tilt (mouse only) */
  var raf=0,last=null;
  document.addEventListener('pointermove',function(e){
-  if(e.pointerType!=='mouse'||RM)return;var c=e.target.closest&&e.target.closest(GL);if(!c)return;last={c:c,x:e.clientX,y:e.clientY};
+  return;var c=e.target.closest&&e.target.closest(GL);if(!c)return;last={c:c,x:e.clientX,y:e.clientY};
   if(raf)return;raf=requestAnimationFrame(function(){raf=0;var c=last.c,r=c.getBoundingClientRect(),x=last.x-r.left,y=last.y-r.top;
    c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
    if(c.matches(TL)&&r.width<520){c.style.setProperty('--ry',((x/r.width-.5)*7).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y/r.height)*7).toFixed(2)+'deg')}});
