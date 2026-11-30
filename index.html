@@ -952,6 +952,14 @@ html[lang="ar"] :is(.kt-l,.gk-l,.kpi .l,.tile .l){letter-spacing:0;text-transfor
 @media (prefers-reduced-motion:reduce){:is(.card,.pcard,.tile,.gk,.gph,.door,.coc,.wcard,.pj-k,.gcard,.gdet)::after{display:none}.tabind,.navind{transition:none}.pcard,.door,.gk,.gph,.coc,.wcard,.tile{transform:none!important}.gauge .g-val,.gauge .g-dotw{animation:none}}
 /*GLASS-END*/
 /*PAL-START*/:root{--v1:#3B4BDB;--v2:#D9A93A;--v3:#B3295A;--v4:#13A596;--gl-spot:rgba(217,169,58,.14)}.btn.primary{color:#1A1405}/*PAL-END*/
+
+/* photos bien visibles */
+.gbanner{min-height:270px;background:linear-gradient(0deg,rgba(7,16,46,.9) 0,rgba(7,16,46,.45) 34%,rgba(7,16,46,0) 64%),var(--img) center/cover no-repeat,#0A1240}
+.gbanner-t b{text-shadow:0 2px 14px rgba(0,0,0,.55)}.gbanner-t small{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.coc-i{height:150px}.coc-i::after{background:linear-gradient(180deg,transparent 70%,rgba(7,16,46,.35))}
+.uhero.hasimg{min-height:300px;background:linear-gradient(0deg,rgba(7,16,46,.9) 0,rgba(7,16,46,.45) 38%,rgba(7,16,46,0) 66%),var(--img) center/cover no-repeat,#0A1240}
+.uhero.hasimg :is(.geye,p,.uname){text-shadow:0 1px 10px rgba(0,0,0,.65)}
+@media (max-width:640px){.gbanner{min-height:200px}.coc-i{height:128px}.uhero.hasimg{min-height:230px}}
 </style>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="app" id="app">
@@ -6959,8 +6967,10 @@ function progSection(u){
  (g.on?'<div class="gprog-b"><div class="pbar big"><i style="width:'+g.pct+'%"></i></div><b>'+g.pct+'%</b></div><div class="gprog-s"><span>'+esc(gt('pr_acts'))+' <b>'+g.a+' / '+g.t+'</b></span><span>'+esc(gt('pr_hyps'))+' <b>'+g.h+' / '+g.n+'</b></span></div>':'<p class="muted">'+esc(gt('pr_none'))+'</p>')+'</section>';
 }
 /* --- page --- */
-function gBanner(){
- return'<div class="gbanner" style="--img:url('+GIMG.HQ+')" role="img" aria-label="Stephen Group"><div class="gbanner-t"><span class="geye">'+(gfr()?'Le siège':'Headquarters')+'</span><b>Building Excellence</b><small>'+(gfr()?'Madagascar · 10 divisions · 15 à 20 ans':'Madagascar · 10 divisions · 15 to 20 years')+'</small></div></div>';
+const GTABIMG={map:'HQ',co:'D2',org:'D5',cal:'D1',fin:'D10',funds:'D3'};
+function gBanner(tab,label){
+ const k=GTABIMG[tab]||'HQ',sub={map:'Madagascar · 10 divisions',co:gfr()?'Toutes les sociétés du groupe':'All companies of the group',org:gfr()?'Les équipes et la direction':'Teams and leadership',cal:gfr()?'Le calendrier de lancement':'The launch timeline',fin:gfr()?'Chiffres, salaire et dividendes':'Figures, salary and dividends',funds:gfr()?'Qui finance quoi, et quand':'Who funds what, and when'}[tab]||'';
+ return'<div class="gbanner" style="--img:url('+GIMG[k]+')" role="img" aria-label="'+esc(label)+'"><div class="gbanner-t"><span class="geye">Stephen Group</span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></div></div>';
 }
 function gPlanCard(){
  return'<section class="gsec"><div class="gsec-h"><h2>'+(gfr()?'Plan stratégique : le visuel':'Strategic plan: the visual')+'</h2><p class="muted">'+(gfr()?'Les 10 divisions et la feuille de route, version de référence.':'The 10 divisions and the roadmap, reference version.')+'</p></div><a class="card gcard gplan" href="'+GIMG.PLAN+'" target="_blank" rel="noopener"><img src="'+GIMG.PLAN+'" loading="lazy" alt="'+(gfr()?'Plan stratégique Stephen Group, 10 divisions':'Stephen Group strategic plan, 10 divisions')+'"></a></section>';
@@ -6982,12 +6992,12 @@ function groupHTML(){
  else body=sec(gt('f_t'),gt('f_h'),'<div class="card">'+gFunding(G,o)+'</div>')+sec(gt('c_t'),'','<div class="card">'+gScen(G)+'</div>')+
   sec(gt('sec_t'),'','<div class="card"><p class="muted">'+esc(gt('gate_note'))+'</p><div class="row" style="margin-top:10px"><button class="btn" data-act="grpchpw">'+I('lock')+esc(gt('sec_ch'))+'</button></div></div>');
  return'<div class="stack gstack"><div class="ghead"><div><span class="geye">'+esc(gt('eyebrow'))+'</span><h1>Stephen Group</h1></div><button class="btn sm" data-act="grplock">'+I('lock')+esc(gt('lock'))+'</button></div>'+
- '<nav class="gtabs" aria-label="Stephen Group">'+tabs.map(x=>'<button data-act="grptab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+esc(gt(x[1]))+'</button>').join('')+'</nav>'+
+ '<nav class="gtabs" aria-label="Stephen Group">'+tabs.map(x=>'<button data-act="grptab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+esc(gt(x[1]))+'</button>').join('')+'</nav>'+gBanner(tab,gt((tabs.find(x=>x[0]===tab)||tabs[0])[1]))+
  (['map','cal','fin'].includes(tab)?'<div class="card gtool"><div class="gtool-g"><span>'+esc(gt('scn'))+'</span>'+seg('grpscn',[['prudent',gt('prudent')],['central',gt('central')],['ambitious',gt('ambitious')]],G.scn)+'</div>'+
   '<div class="gtool-g"><span>'+esc(gt('hz'))+'</span>'+seg('grphz',[[180,'15 '+gt('yrs')],[240,'20 '+gt('yrs')]],G.horizon)+'</div>'+
   '<div class="gtool-g"><span>'+esc(gt('mode'))+'</span>'+seg('grpmode',[['snowball',gt('snow')],['order',gt('order')]],G.mode)+'</div>'+
   '<button class="btn sm ghost" data-act="grpreset">'+esc(gt('reset'))+'</button></div>':'')+
- (tab==='map'?gBanner():'')+(tab==='map'?'<div class="warn-box">'+esc(gt('honest'))+'</div>':'')+body+(tab==='map'?gPlanCard():'')+'</div>';
+ (tab==='map'?'<div class="warn-box">'+esc(gt('honest'))+'</div>':'')+body+(tab==='map'?gPlanCard():'')+'</div>';
 }
 async function grpAct(a,d){
  const G=GG();
