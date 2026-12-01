@@ -987,6 +987,10 @@ html[lang="ar"] :is(.kt-l,.gk-l,.kpi .l,.tile .l){letter-spacing:0;text-transfor
 .navind{background:linear-gradient(135deg,#E9D49A,#B8964C)!important;box-shadow:0 6px 18px -6px rgba(201,162,75,.6)!important}.navind~*,.bb-nav button[aria-current="page"]{color:#07102E}
 .gbanner::before,.uhero.hasimg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(7,16,46,.9) 0,rgba(7,16,46,.45) 34%,rgba(7,16,46,0) 64%)}
 .uhero.hasimg>*{position:relative}
+
+/* dock : deux blocs (carte / réglages) empilés, plus de chevauchement */
+@media (min-width:1000px){.bb-l .bb-nav{top:calc(50% - 43px)!important}.bb-r .bb-nav{top:calc(50% + 43px)!important}}
+.bb-nav button:active{transform:scale(.92)}
 </style>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="app" id="app">
@@ -1071,7 +1075,7 @@ w_exec2:"Au moins 3 actions planifiées, aucune en retard.",w_you0:"Revenu cible
 w_youShort:"L'épargne ne couvre pas la période avant votre revenu cible.",w_youOk:"L'épargne couvre la période avant votre revenu cible.",
 t_lang:"Langue",t_lang_h:"L'interface change tout de suite. L'arabe s'affiche de droite à gauche.",
 t_lang_note:"Traductions préparées par Claude : faites-les relire par un locuteur natif avant tout usage public.",
-t_cur:"Devise par défaut des nouveaux projets",t_backup:"Sauvegarde",t_backup_h:"Copiez ce texte pour garder une copie de vos projets, ou collez une sauvegarde pour la restaurer.",
+t_cur:"Devise par défaut des nouveaux projets",t_backup:"Sauvegarde",t_backup_h:"Copiez ce texte pour garder une copie du plan du groupe et de vos projets (le mot de passe n'y est pas), ou collez une sauvegarde pour la restaurer.",
 t_copy:"Copier",t_copied:"Copié",t_import:"Importer",t_import_ok:"Sauvegarde importée.",t_import_err:"Texte invalide : sauvegarde non importée.",t_paste:"Collez une sauvegarde ici",
 m_title:"Méthode",m_intro:"Chaque étape applique une idée tirée de votre bibliothèque de livres.",
 m_b1_d:"Transformer une idée en hypothèses, tester vite, puis persévérer ou pivoter.",
@@ -1151,7 +1155,7 @@ w_exec2:"At least 3 actions planned, none overdue.",w_you0:"Target income, expen
 w_youShort:"Savings do not cover the period before your target income.",w_youOk:"Savings cover the period before your target income.",
 t_lang:"Language",t_lang_h:"The interface changes immediately. Arabic is displayed right to left.",
 t_lang_note:"Translations prepared by Claude: have a native speaker review them before any public use.",
-t_cur:"Default currency for new projects",t_backup:"Backup",t_backup_h:"Copy this text to keep a copy of your projects, or paste a backup to restore it.",
+t_cur:"Default currency for new projects",t_backup:"Backup",t_backup_h:"Copy this text to keep a copy of the group plan and your projects (the password is not included), or paste a backup to restore it.",
 t_copy:"Copy",t_copied:"Copied",t_import:"Import",t_import_ok:"Backup imported.",t_import_err:"Invalid text: backup not imported.",t_paste:"Paste a backup here",
 m_title:"Method",m_intro:"Each step applies an idea taken from your library of books.",
 m_b1_d:"Turn an idea into assumptions, test fast, then persevere or pivot.",
@@ -5052,7 +5056,7 @@ function methodHTML(){
  return'<div class="stack"><div class="hello"><h1>'+t('m_title')+'</h1><p class="lead">'+t('m_intro')+'</p></div><div class="books">'+BOOKS.map(b=>'<div class="card book"><h3>'+esc(b[0])+'</h3><span class="au">'+esc(b[1])+'</span><p>'+t(b[2])+'</p><span class="tag" style="align-self:flex-start">'+t('m_used')+' · '+t('tab_'+b[3])+'</span></div>').join('')+'</div><p class="hint">'+t('m_disc')+'</p></div>';
 }
 function settingsHTML(){
- const bk=JSON.stringify({app:'VisionHub',v:2,projects:S.projects});
+ const bk=JSON.stringify({app:'StephenGroup',v:3,group:S.group,projects:S.projects});
  return'<div class="stack"><div class="hello"><h1>'+t('nav_settings')+'</h1><p class="hint"><button class="lnk" data-act="view" data-v="method">'+esc(t('nav_method'))+'</button></p></div>'+
  '<div class="card stack">'+head(t('t_lang'))+'<div class="langs">'+LANGS.map(l=>'<button class="lang" data-act="lang" data-l="'+l[0]+'" aria-pressed="'+(S.lang===l[0])+'"><b lang="'+l[0]+'">'+l[1]+'</b><span>'+l[0]+'</span></button>').join('')+'</div><p class="hint">'+t('t_lang_note')+'</p></div>'+
  '<div class="card stack"><div class="field" style="max-width:320px"><label for="defcur">'+t('t_cur')+'</label><select id="defcur">'+CURS.map(c=>'<option'+(c===S.cur?' selected':'')+'>'+c+'</option>').join('')+'</select></div></div>'+
@@ -7547,7 +7551,7 @@ document.addEventListener('click',async e=>{
  case'copyrep':toast(await copyText(reportText(p))?t('r_copied'):t('t_copy'));break;
  case'lang':setLang(d.l);break;
  case'copybk':{const ta=$('#bk');ta.select();toast(await copyText(ta.value)?t('t_copied'):t('t_copy'));break}
- case'import':{try{const j=JSON.parse($('#imp').value);if(!j||!Array.isArray(j.projects))throw 0;let k=0;j.projects.forEach(ip=>{if(!ip||!ip.id||!Array.isArray(ip.rev)||!ip.scn)return;const i=S.projects.findIndex(x=>x.id===ip.id);if(i>=0)S.projects[i]=ip;else S.projects.push(ip);k++});if(!k)throw 0;save();render();toast(t('t_import_ok'))}catch(err){toast(t('t_import_err'))}break}
+ case'import':{try{const j=JSON.parse($('#imp').value);const hg=j&&j.group&&Array.isArray(j.group.units);if(!j||(!Array.isArray(j.projects)&&!hg))throw 0;let k=0;if(hg){S.group=j.group;k++}if(Array.isArray(j.projects))j.projects.forEach(ip=>{if(!ip||!ip.id||!Array.isArray(ip.rev)||!ip.scn)return;const i=S.projects.findIndex(x=>x.id===ip.id);if(i>=0)S.projects[i]=ip;else S.projects.push(ip);k++});if(!k)throw 0;save();render();toast(t('t_import_ok'))}catch(err){toast(t('t_import_err'))}break}
  case'fimport':doImport(parseTable($('#paste').value));break;
  case'ftemplate':toast(await copyText(csvTemplate())?t('t_copied'):t('t_copy'));break;
  case'fplan':{const s=sim(p,SC.central),d=new Date();d.setMonth(d.getMonth()+1);const st=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');const js=JSON.stringify({visionhub:'plan',v:1,name:p.name,cur:p.cur,start:st,months:s.rev.map((r,i)=>({rev:Math.round(r),cost:Math.round(s.cogs[i]+s.fixed[i]+s.interest[i]+s.tax[i])}))});toast(await copyText(js)?t('t_copied'):t('t_copy'));break}
